@@ -1,0 +1,125 @@
+<!-- ======================================================= -->
+<!-- HEADER BANNER: DYNAMIC GRADIENT WAVE + TWINKLE EFFECT  -->
+<!-- ======================================================= -->
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,4,11,20,24&height=220&section=header&text=IT%20123%20:%20SYSTEM%20ADMINISTRATION&fontSize=34&fontColor=ffffff&animation=twinkling&fontAlignY=36&desc=Bicol%20University%20Polangui%20%7C%20BSIT-4A%20Laboratory%20Portfolio&descFontSize=16&descAlignY=58" width="100%" alt="Header Banner" />
+
+<!-- CYBER MATRIX TERMINAL TYPING ANIMATION -->
+<a href="https://github.com/KuraiKutsuki/it123-labs">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=17&duration=2000&pause=800&color=00FF66&center=true&vCenter=true&width=650&lines=%5B%2B%5D+INITIALIZING+SYSADMIN+LAB_ENVIRONMENT...;%5B%2B%5D+ORACLE+VM+VIRTUALBOX+HYPERVISOR+ONLINE;%5B%2B%5D+UBUNTU+SERVER+22.04+LTS+DEPLOYED;%5B%2B%5D+ENFORCING+RBAC+SECURITY+POLICIES+%5B770%2F750%5D;%5B%2B%5D+ALL+LABORATORY+SYSTEMS+OPERATIONAL" alt="Cyber Typing Animation" />
+</a>
+
+<br>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Course-IT%20123-007ACC?style=for-the-badge&logo=book&logoColor=white" alt="Course" />
+  <img src="https://img.shields.io/badge/Class-BSIT--4A-8A2BE2?style=for-the-badge&logo=google-classroom&logoColor=white" alt="Class" />
+  <img src="https://img.shields.io/badge/Environment-VirtualBox%20%7C%20Linux-E95420?style=for-the-badge&logo=virtualbox&logoColor=white" alt="Environment" />
+  <img src="https://img.shields.io/badge/Status-ACTIVE-00FF66?style=for-the-badge&logo=statuspage&logoColor=black" alt="Status" />
+</p>
+
+</div>
+
+---
+
+## System Administration Dashboard
+
+### Student & Course Profile
+
+| Parameter | Configuration / Detail |
+| :--- | :--- |
+| **Engineers / Authors** | **Asthan Eilexer J. Patanao**<br>**Michael Justin B. Surbano** |
+| **Academic Level** | Bachelor of Science in Information Technology (BSIT - 4A) |
+| **Course Module** | **IT 123** – System Administration and Maintenance |
+| **Department / Institution** | Computer Studies Department, **Bicol University Polangui (BU Polangui)** |
+| **Repository Host** | GitHub (`KuraiKutsuki/it123-labs`) |
+
+---
+
+## Course Overview & Scope
+This repository houses all laboratory deliverables, hypervisor setups, operating system deployments, user/group security policies, and technical reports for **IT 123: System Administration and Maintenance**. 
+
+```text
+[ Physical Workstation ]
+         │
+         ▼
+[ Oracle VM VirtualBox Hypervisor ]
+         ├──► [ Ubuntu Server 22.04 LTS VM ] ──► (OpenSSH, RBAC /labdata, /facultydata, /studentdata)
+         └──► [ Windows Server VM ]         ──► (Evaluation Edition, Baseline Snapshot)
+```
+
+---
+
+## Repository Architecture
+
+```text
+it123-labs/
+│
+├── README.md                     # Centralized technical dashboard & repository metadata
+│
+├── Week1/                        # Lab 01: Core Environment & Toolchain Provisioning
+│   └── setup_test.txt            # Toolchain validation footprint
+│
+├── Week2/                        # Lab 02: Enterprise Virtual Machine Deployment
+│   ├── lab_notes.md              # Technical specifications & baseline snapshot documentation
+│   └── Lab_Week2.pdf             # Formal Lab Report 01 (Virtualization & Provisioning)
+│
+└── Week3/                        # Lab 03: Linux Security & Access Control (RBAC)
+    ├── lab_notes.md              # User/Group policy documentation & verification logs
+    └── Lab_Week3.pdf             # Formal Lab Report 02 (User, Group, & Permissions)
+```
+
+---
+
+## Laboratory Activity Modules
+
+### [Week 01] Toolchain & Environment Initialization
+- Configured local development and version control pipeline (**Visual Studio Code** + **Git**).
+- Synchronized remote repository on **GitHub** with branch tracking.
+- Verified hypervisor prerequisites with **Oracle VM VirtualBox**.
+
+### [Week 02] Virtual Machine Provisioning & Baseline Snapshots
+- **Windows Server VM**: Allocated 4096 MB RAM, 2 Cores, 50 GB VDI disk, NAT adapter. Captured snapshot: `Clean Install – Windows Server`.
+- **Ubuntu Server 22.04 LTS VM**: Allocated 2048 MB RAM, 2 Cores, 30 GB VDI disk, OpenSSH server suite. Captured snapshot: `Clean Install – Ubuntu Server`.
+- Established clean recovery states for experimental sandboxing.
+
+### [Week 03] Linux Identity & Role-Based Access Control (RBAC)
+- Administered user lifecycles via `adduser`, `usermod`, and group provisioning with `groupadd`.
+- Enforced strict POSIX file permissions (`chmod 770` vs `chmod 750`, `chown root:group`).
+- Implemented institutional permission boundaries between **Faculty** and **Students**:
+
+#### Security Access Control Matrix
+
+| Identity | Primary Group | Target Resource | Required Access | Policy Mode | Verified Status |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| `faculty2` | `facultygrp` | `/facultydata` | Read & Write (`rwxrwx---`) | `770` | <img src="https://img.shields.io/badge/PERMISSION-GRANTED-00FF66?style=flat-square" alt="Granted"/> |
+| `faculty2` | `facultygrp` | `/studentdata` | None (`---------`) | `750` | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
+| `student4` | `studentgrp` | `/studentdata` | Read-Only (`rwxr-x---`) | `750` | <img src="https://img.shields.io/badge/READ_ONLY-VERIFIED-00C0FF?style=flat-square" alt="Read Only"/> |
+| `student4` | `studentgrp` | `/facultydata` | None (`---------`) | `770` | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
+
+---
+
+## Technology Stack & Tooling
+
+<div align="center">
+
+| Virtualization & OS | Security & Remote Access | Version Control & CLI |
+| :---: | :---: | :---: |
+| <img src="https://img.shields.io/badge/Oracle_VirtualBox-183A61?style=for-the-badge&logo=virtualbox&logoColor=white" /><br><img src="https://img.shields.io/badge/Ubuntu_Server_22.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" /><br><img src="https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white" /> | <img src="https://img.shields.io/badge/OpenSSH-231F20?style=for-the-badge&logo=openssh&logoColor=white" /><br><img src="https://img.shields.io/badge/POSIX_Permissions-00599C?style=for-the-badge&logo=linux&logoColor=white" /><br><img src="https://img.shields.io/badge/RBAC_Security-008080?style=for-the-badge&logo=securityscorecard&logoColor=white" /> | <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" /><br><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /><br><img src="https://img.shields.io/badge/GNU_Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" /> |
+
+</div>
+
+---
+
+<div align="center">
+
+<!-- ANIMATED FOOTER WAVE -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=1,4,11,20,24&height=100&section=footer" width="100%" alt="Footer Banner" />
+
+<p align="center">
+  <i>Submitted in partial fulfillment of the requirements for <b>IT 123 – System Administration and Maintenance</b></i><br>
+  <b>Bicol University Polangui</b> • Department of Computer Studies
+</p>
+
+</div>
