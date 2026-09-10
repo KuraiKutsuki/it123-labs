@@ -65,9 +65,13 @@ it123-labs/
 │   ├── lab_notes.md              # Technical specifications & baseline snapshot documentation
 │   └── Lab_Week2.pdf             # Formal Lab Report 01 (Virtualization & Provisioning)
 │
-└── Week3/                        # Lab 03: Linux Security & Access Control (RBAC)
-    ├── lab_notes.md              # User/Group policy documentation & verification logs
-    └── Lab_Week3.pdf             # Formal Lab Report 02 (User, Group, & Permissions)
+├── Week3/                        # Lab 03: Linux Security & Access Control (RBAC)
+│   ├── lab_notes.md              # User/Group policy documentation & verification logs
+│   └── Lab_Week3.pdf             # Formal Lab Report 02 (User, Group, & Permissions)
+│
+└── Week4/                        # Lab 04: File Systems & Storage Management
+    ├── lab_notes.md              # Storage partitioning, mounting & permission logs
+    └── IT123A_LabPerf_Patanao&Surbano.pdf # Formal Lab Report (Storage, Partitioning, & Permissions)
 ```
 
 ---
@@ -97,6 +101,22 @@ it123-labs/
 | `faculty2` | `facultygrp` | `/studentdata` | None (`---------`) | `750` | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
 | `student4` | `studentgrp` | `/studentdata` | Read-Only (`rwxr-x---`) | `750` | <img src="https://img.shields.io/badge/READ_ONLY-VERIFIED-00C0FF?style=flat-square" alt="Read Only"/> |
 | `student4` | `studentgrp` | `/facultydata` | None (`---------`) | `770` | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
+
+### [Week 04] File Systems & Storage Management
+- Partitioned virtual storage drives (`/dev/sdb` - 5 GB, `/dev/sdc` - 10 GB) using `fdisk`.
+- Formatted partitions with the **ext4** filesystem (`mkfs.ext4`) and mounted them to `/mnt/data` and `/projectdata`.
+- Enforced directory ownership and granular POSIX permissions (`770` vs `775`, `chown root:facultygrp`).
+- Validated role-based file access controls between **Faculty** and **Students**:
+
+#### Storage & Access Control Matrix
+
+| Identity | Primary Group | Target Resource | Mount Point | Permission Mode | Action Tested | Verified Status |
+| :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| `faculty2` | `facultygrp` | `/dev/sdb1` (5 GB) | `/mnt/data` | `770` (`rwxrwx---`) | Create file (`touch`) | <img src="https://img.shields.io/badge/PERMISSION-GRANTED-00FF66?style=flat-square" alt="Granted"/> |
+| `student4` | `studentgrp` | `/dev/sdb1` (5 GB) | `/mnt/data` | `770` (`rwxrwx---`) | Create file (`touch`) | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
+| `faculty2` | `facultygrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Create & write file (`echo`) | <img src="https://img.shields.io/badge/PERMISSION-GRANTED-00FF66?style=flat-square" alt="Granted"/> |
+| `student4` | `studentgrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Read file (`cat`) | <img src="https://img.shields.io/badge/READ_ONLY-VERIFIED-00C0FF?style=flat-square" alt="Read Only"/> |
+| `student4` | `studentgrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Create & modify file (`touch`) | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
 
 ---
 
