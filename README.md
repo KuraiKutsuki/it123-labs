@@ -69,9 +69,13 @@ it123-labs/
 │   ├── lab_notes.md              # User/Group policy documentation & verification logs
 │   └── Lab_Week3.pdf             # Formal Lab Report 02 (User, Group, & Permissions)
 │
-└── Week4/                        # Lab 04: File Systems & Storage Management
-    ├── lab_notes.md              # Storage partitioning, mounting & permission logs
-    └── IT123A_LabPerf_Patanao&Surbano.pdf # Formal Lab Report (Storage, Partitioning, & Permissions)
+├── Week4/                        # Lab 04: File Systems & Storage Management
+│   ├── lab_notes.md              # Storage partitioning, mounting & permission logs
+│   └── IT123A_LabPerf_Patanao&Surbano.pdf # Formal Lab Report (Storage, Partitioning, & Permissions)
+│
+└── Week6/                        # Lab 06: Network Configuration & Management
+    ├── lab_notes.md              # Netplan configuration, static/DHCP & CLI diagnostic logs
+    └── Lab_Week6.pdf             # Formal Lab Report 03 (Network Configuration & Management)
 ```
 
 ---
@@ -117,6 +121,27 @@ it123-labs/
 | `faculty2` | `facultygrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Create & write file (`echo`) | <img src="https://img.shields.io/badge/PERMISSION-GRANTED-00FF66?style=flat-square" alt="Granted"/> |
 | `student4` | `studentgrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Read file (`cat`) | <img src="https://img.shields.io/badge/READ_ONLY-VERIFIED-00C0FF?style=flat-square" alt="Read Only"/> |
 | `student4` | `studentgrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Create & modify file (`touch`) | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
+
+### [Week 06] Network Configuration and Management
+- Evaluated network interface parameters, routing tables, and DNS stub resolution using `ip a`, `ip route`, and `systemd-resolved`.
+- Configured static IPv4 addressing (`192.168.1.100/24`) via **Netplan** (`/etc/netplan/00-installer-config.yaml`) and evaluated subnet boundary isolation.
+- Restored dynamic addressing (**DHCP**) and verified end-to-end packet transmission and Internet reachability via `ping`.
+- Executed network layer diagnostics using `traceroute` hop analysis, `nslookup` domain resolution, and `ss -tuln` socket audits.
+- Implemented enterprise dual-server addressing scenario (Server A static `192.168.1.150/24` vs. Server B dynamic DHCP).
+
+#### Network Diagnostics & Verification Matrix
+
+| Target / Operation | Command | Target Endpoint | Scope / Mode | Verified Status |
+| :--- | :--- | :--- | :--- | :---: |
+| Dynamic DHCP Audit | `ip a` | `enp0s3` | `192.168.254.106/24` | <img src="https://img.shields.io/badge/LEASE-ACTIVE-00FF66?style=flat-square" alt="Active"/> |
+| Static IP Assignment | `sudo netplan apply` | `enp0s3` | `192.168.1.100/24` | <img src="https://img.shields.io/badge/STATIC-APPLIED-00C0FF?style=flat-square" alt="Applied"/> |
+| Subnet Isolation Test | `ping -c 4` | `8.8.8.8` | Destination Unreachable | <img src="https://img.shields.io/badge/ISOLATION-CONFIRMED-FF0055?style=flat-square" alt="Confirmed"/> |
+| DHCP Restoration | `sudo netplan apply` | `enp0s3` | `192.168.254.106/24` | <img src="https://img.shields.io/badge/DHCP-RESTORED-00FF66?style=flat-square" alt="Restored"/> |
+| External Reachability | `ping -c 4` | `google.com` | 0% packet loss | <img src="https://img.shields.io/badge/CONNECTED-ONLINE-00FF66?style=flat-square" alt="Online"/> |
+| Packet Path Tracing | `traceroute -4` | `google.com` | 7 hops recorded | <img src="https://img.shields.io/badge/ROUTE-VERIFIED-00FF66?style=flat-square" alt="Verified"/> |
+| DNS Name Resolution | `nslookup` | `google.com` | Resolved `172.217.26.238` | <img src="https://img.shields.io/badge/DNS-RESOLVED-00FF66?style=flat-square" alt="Resolved"/> |
+| Socket Port Audit | `ss -tuln` | Local Interfaces | Ports 22 & 53 Listening | <img src="https://img.shields.io/badge/SOCKETS-AUDITED-00FF66?style=flat-square" alt="Audited"/> |
+| Server A Static IP | `sudo netplan apply` | `enp0s3` | `192.168.1.150/24` | <img src="https://img.shields.io/badge/SERVER_A-STATIC-00FF66?style=flat-square" alt="Configured"/> |
 
 ---
 
