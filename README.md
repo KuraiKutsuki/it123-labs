@@ -73,9 +73,16 @@ it123-labs/
 │   ├── lab_notes.md              # Storage partitioning, mounting & permission logs
 │   └── IT123A_LabPerf_Patanao&Surbano.pdf # Formal Lab Report (Storage, Partitioning, & Permissions)
 │
-└── Week6/                        # Lab 06: Network Configuration & Management
-    ├── lab_notes.md              # Netplan configuration, static/DHCP & CLI diagnostic logs
-    └── Lab_Week6.pdf             # Formal Lab Report 03 (Network Configuration & Management)
+├── Week5/                        # Lab 05: System Initialization & Service Management (Preparation)
+│   └── week5_notes.md            # Source-based reference; activity not yet performed
+│
+├── Week6/                        # Lab 06: Network Configuration & Management
+│   ├── lab_notes.md              # Netplan configuration, static/DHCP & CLI diagnostic logs
+│   └── Lab_Week6.pdf             # Formal Lab Report 03 (Network Configuration & Management)
+│
+└── Week7/                        # Lab 07: Configuring and Securing Network Services
+    ├── lab_notes.md              # DNS, DHCP, Apache, FTP & firewall configurations and results
+    └── Lab_Week7.pdf             # Lab Performance 2 (Fourth Graded Assessment)
 ```
 
 ---
@@ -122,6 +129,11 @@ it123-labs/
 | `student4` | `studentgrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Read file (`cat`) | <img src="https://img.shields.io/badge/READ_ONLY-VERIFIED-00C0FF?style=flat-square" alt="Read Only"/> |
 | `student4` | `studentgrp` | `/dev/sdc1` (10 GB) | `/projectdata` | `775` (`rwxrwxr-x`) | Create & modify file (`touch`) | <img src="https://img.shields.io/badge/ACCESS-DENIED-FF0055?style=flat-square" alt="Denied"/> |
 
+### [Week 05] System Initialization and Service Management
+- Prepared a source-based Ubuntu reference for systemd targets, SSH service control, journal logs, and the Apache/vsftpd startup exercise.
+- **Status:** Activity skipped; commands and expected results are reference material, with no Week 5 execution screenshots or verification results.
+- **Output:** [Preparation Notes](Week5/week5_notes.md)
+
 ### [Week 06] Network Configuration and Management
 - Evaluated network interface parameters, routing tables, and DNS stub resolution using `ip a`, `ip route`, and `systemd-resolved`.
 - Configured static IPv4 addressing (`192.168.1.100/24`) via **Netplan** (`/etc/netplan/00-installer-config.yaml`) and evaluated subnet boundary isolation.
@@ -142,6 +154,27 @@ it123-labs/
 | DNS Name Resolution | `nslookup` | `google.com` | Resolved `172.217.26.238` | <img src="https://img.shields.io/badge/DNS-RESOLVED-00FF66?style=flat-square" alt="Resolved"/> |
 | Socket Port Audit | `ss -tuln` | Local Interfaces | Ports 22 & 53 Listening | <img src="https://img.shields.io/badge/SOCKETS-AUDITED-00FF66?style=flat-square" alt="Audited"/> |
 | Server A Static IP | `sudo netplan apply` | `enp0s3` | `192.168.1.150/24` | <img src="https://img.shields.io/badge/SERVER_A-STATIC-00FF66?style=flat-square" alt="Configured"/> |
+
+### [Week 07] Configuring and Securing Network Services
+- Prepared NAT and host-only adapters with a static lab address of `192.168.1.150/24` on `enp0s8`.
+- Configured **BIND9** zones for `example.local` and `company.local`; both `www` lookup tests returned `192.168.1.150`.
+- Configured the **DHCP** range `192.168.1.160`–`192.168.1.170`; the restart returned without a reported error. Client leasing was not demonstrated.
+- Installed **Apache**, verified its default page, and replaced it with `Welcome to Company Intranet Server IP: 192.168.1.150`, displayed in the host browser.
+- Installed **vsftpd** and verified FTP connection and login. Documented `write_enable=YES` and the guide's listen-address setting; file transfers and LAN-only enforcement were not demonstrated.
+- Enabled **UFW** with the guide's TCP allow rules for ports `22`, `53`, `80`, and `21`, including their IPv6 equivalents.
+
+#### Network Services & Verification Matrix
+
+| Service / Task | Configuration / Test | Observed Result | Verification Status |
+| :--- | :--- | :--- | :--- |
+| Guided DNS | `nslookup www.example.local 127.0.0.1` | Returned `192.168.1.150` | Verified |
+| Company DNS | `nslookup www.company.local 127.0.0.1` | Returned `192.168.1.150` | Verified |
+| DHCP | Pool `192.168.1.160`–`192.168.1.170` | Configuration and restart documented | Client leasing unverified |
+| Apache | Host browser at `http://192.168.1.150` | Company welcome text and server IP displayed | Verified by IP |
+| FTP | Connection and existing-account login | `230 Login successful` | Login verified; LAN-only enforcement unverified |
+| UFW | `sudo ufw status` | Active; four TCP allow rules and IPv6 equivalents | Status verified |
+
+**Week 7 Deliverables:** [Lab Notes](Week7/lab_notes.md) · [Formal Lab Report](Week7/Lab_Week7.pdf)
 
 ---
 
