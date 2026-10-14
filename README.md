@@ -80,9 +80,13 @@ it123-labs/
 │   ├── lab_notes.md              # Netplan configuration, static/DHCP & CLI diagnostic logs
 │   └── Lab_Week6.pdf             # Formal Lab Report 03 (Network Configuration & Management)
 │
-└── Week7/                        # Lab 07: Configuring and Securing Network Services
-    ├── lab_notes.md              # DNS, DHCP, Apache, FTP & firewall configurations and results
-    └── Lab_Week7.pdf             # Lab Performance 2 (Fourth Graded Assessment)
+├── Week7/                        # Lab 07: Configuring and Securing Network Services
+│   ├── lab_notes.md              # DNS, DHCP, Apache, FTP & firewall configurations and results
+│   └── Lab_Week7.pdf             # Lab Performance 2 (Fourth Graded Assessment)
+│
+└── Week10/                       # Lab 10: Firewall and VPN Configuration (Windows OS)
+    ├── lab_notes.md              # Firewall rules, VPN tests, evidence limits & cleanup
+    └── Lab_Week10.pdf            # Formal Lab Report (Firewall & VPN Configuration)
 ```
 
 ---
@@ -175,6 +179,27 @@ it123-labs/
 | UFW | `sudo ufw status` | Active; four TCP allow rules and IPv6 equivalents | Status verified |
 
 **Week 7 Deliverables:** [Lab Notes](Week7/lab_notes.md) · [Formal Lab Report](Week7/Lab_Week7.pdf)
+
+### [Week 10] Firewall and VPN Configuration (Windows OS)
+- Used the Windows host computer and **Windows Defender Firewall with Advanced Security**; Weeks 8 and 9 had no laboratory activity.
+- Created inbound TCP local-port `80` and outbound TCP remote-port `80` lab rules for the **Public** profile.
+- Displayed **NeverSSL** before and after disabling the outbound Allow rule. Blocked HTTP access and incoming HTTP traffic were not demonstrated.
+- Configured the **Windows built-in VPN** for a user-authorized **VPN Gate L2TP/IPsec** test server; Windows subsequently reported Connected after an initial negotiation error.
+- Verified public IPv4 changing from `180.191.84.160` to `219.100.37.245`, then returning after disconnection. IPv6 tunneling was not established.
+- Removed the test VPN profile and both lab firewall rules after collecting evidence; firewall-rule deletion was confirmed by the student.
+
+#### Firewall & VPN Verification Matrix
+
+| Task / Test | Observed Result | Verification Status |
+| :--- | :--- | :--- |
+| HTTP lab rules | Named inbound/outbound entries enabled for Public | Configuration documented |
+| Outbound rule disabled | Enabled No; NeverSSL remained displayed | Blocking not demonstrated |
+| VPN connection | Windows reports Connected | Connection status verified |
+| Public IPv4 comparison | `180.191.84.160` → `219.100.37.245` → `180.191.84.160` | Before, connected, and disconnected readings documented |
+| VPN-only private resource | Public test service supplied no private company resource | Access isolation not demonstrated |
+| Cleanup | VPN profile removed; both lab rules deleted | Profile absence observed; rule deletion student-confirmed |
+
+**Week 10 Deliverables:** [Lab Notes](Week10/lab_notes.md) · [Formal Lab Report](Week10/Lab_Week10.pdf)
 
 ---
 
